@@ -1,11 +1,11 @@
+import { RouterProvider } from 'react-router-dom'
 import { AppProviders } from './providers'
+import { router } from './router'
 
 function App() {
   return (
     <AppProviders>
-      <main>
-        <h1>PaySplit</h1>
-      </main>
+      <RouterProvider router={router} />
     </AppProviders>
   )
 }
