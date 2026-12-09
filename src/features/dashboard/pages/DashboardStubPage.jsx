@@ -1,65 +1,42 @@
-import { LogOut, ShieldCheck } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
-import { toast } from 'sonner'
-import { BrandMark, Button } from '../../../components/ui'
+import { ShieldCheck } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Button } from '../../../components/ui'
 import { useAuth } from '../../../hooks/useAuth'
 import styles from './AuthDestinationStub.module.css'
 
 /**
- * Minimal Stage 2 destination shell showing real /auth/me session data
- * until the full Dashboard stage is designed and built.
+ * Temporary Dashboard placeholder inside AppShell until the Dashboard stage is built.
  */
 export function DashboardStubPage() {
-  const navigate = useNavigate()
-  const { user, onboarding, logout } = useAuth()
-
-  const handleSignOut = async () => {
-    await logout()
-    toast.success('Signed out of PaySplit.')
-    navigate('/login', { replace: true })
-  }
+  const { user, onboarding } = useAuth()
 
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <BrandMark variant="navbar" showWordmark />
-        <Button
-          variant="secondary"
-          size="sm"
-          leftIcon={<LogOut size={15} />}
-          onClick={handleSignOut}
-        >
-          Sign out
-        </Button>
-      </header>
+    <section className={styles.stubWrap}>
+      <div className={styles.card}>
+        <span className={styles.badge}>
+          <ShieldCheck size={14} aria-hidden="true" /> Authenticated Session
+        </span>
+        <h1 className={styles.title}>
+          Good day, {user?.firstName || 'User'}
+        </h1>
+        <p className={styles.subtitle}>
+          Signed in as <strong>{user?.email}</strong>. Next we&apos;ll complete
+          KYC in Stage 3B and then build the full Dashboard from your Figma
+          screens.
+        </p>
 
-      <main className={styles.main}>
-        <section className={styles.card}>
-          <span className={styles.badge}>
-            <ShieldCheck size={14} aria-hidden="true" /> Authenticated Session
-          </span>
-          <h1 className={styles.title}>
-            Good day, {user?.firstName || 'User'}
-          </h1>
-          <p className={styles.subtitle}>
-            Signed in as <strong>{user?.email}</strong>. This temporary shell
-            confirms your Stage 2 authentication session works; the full
-            Dashboard &amp; KYC stages come next.
-          </p>
+        {onboarding && (
+          <pre className={styles.meta}>
+            {JSON.stringify(onboarding, null, 2)}
+          </pre>
+        )}
 
-          {onboarding && (
-            <pre className={styles.meta}>
-              {JSON.stringify(onboarding, null, 2)}
-            </pre>
-          )}
-
-          <div className={styles.actions}>
-            <Link to="/onboarding/kyc">
-              <Button variant="primary">Continue to KYC</Button>
-            </Link>
-          </div>
-        </section>
-      </main>
-    </div>
+        <div className={styles.actions}>
+          <Link to="/onboarding/kyc">
+            <Button variant="primary">Continue to KYC</Button>
+          </Link>
+        </div>
+      </div>
+    </section>
   )
 }

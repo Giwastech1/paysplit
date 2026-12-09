@@ -1,6 +1,6 @@
-import { Check, Star } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Button, Modal } from '../../../components/ui'
+import { Button, Modal, SuccessBadge } from '../../../components/ui'
 import { useAuth } from '../../../hooks/useAuth'
 import styles from './WelcomePage.module.css'
 
@@ -22,12 +22,7 @@ export function WelcomePage() {
       maxWidth="560px"
     >
       <div className={styles.container}>
-        <div className={styles.heroBadgeWrap} aria-hidden="true">
-          <div className={styles.rays} />
-          <div className={styles.checkCircle}>
-            <Check size={34} strokeWidth={3} />
-          </div>
-        </div>
+        <SuccessBadge />
 
         <div className={styles.heading}>
           <h2 id="welcome-modal-title" className={styles.title}>

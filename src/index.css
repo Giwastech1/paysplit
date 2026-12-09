@@ -9,6 +9,7 @@
   /* Core Neutrals & Surfaces */
   --color-surface: #ffffff;
   --color-surface-subtle: #f9fafb;
+  --color-surface-kyc: #eaf6ff;
   --color-bg-app: #f8f9fa;
   --color-black: #000000;
   --color-backdrop-overlay: rgba(0, 0, 0, 0.4);
@@ -23,6 +24,7 @@
   /* Borders (adjustable to match Figma input stroke) */
   --color-border: #d0d5dd;
   --color-border-subtle: #eaecf0;
+  --color-border-panel: #e4e4e4;
   --color-border-focus: #33a7f5;
 
   /* Status Colors (for form validation & API states) */

@@ -1,61 +1,38 @@
-import { ArrowLeft, LogOut } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
-import { toast } from 'sonner'
-import { BrandMark, Button } from '../../../components/ui'
+import { ArrowLeft } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Button } from '../../../components/ui'
 import { useAuth } from '../../../hooks/useAuth'
 import styles from '../../dashboard/pages/AuthDestinationStub.module.css'
 
 /**
- * Minimal Stage 2 destination shell for /onboarding/kyc before Stage 3 (KYC).
+ * Temporary KYC placeholder inside AppShell while Step 3B builds the 3-step KYC flow.
  */
 export function KycStubPage() {
-  const navigate = useNavigate()
-  const { user, onboarding, logout } = useAuth()
-
-  const handleSignOut = async () => {
-    await logout()
-    toast.success('Signed out of PaySplit.')
-    navigate('/login', { replace: true })
-  }
+  const { user, onboarding } = useAuth()
 
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <BrandMark variant="navbar" showWordmark />
-        <Button
-          variant="secondary"
-          size="sm"
-          leftIcon={<LogOut size={15} />}
-          onClick={handleSignOut}
-        >
-          Sign out
-        </Button>
-      </header>
+    <section className={styles.stubWrap}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>Complete KYC</h1>
+        <p className={styles.subtitle}>
+          AppShell is wired for <strong>{user?.email}</strong>. Step 3B will
+          render the 3-step KYC flow here.
+        </p>
 
-      <main className={styles.main}>
-        <section className={styles.card}>
-          <h1 className={styles.title}>KYC &amp; Onboarding</h1>
-          <p className={styles.subtitle}>
-            Ready for Stage 3 (Onboarding &amp; KYC) for{' '}
-            <strong>{user?.email}</strong>. Share your KYC Figma screens when
-            you&apos;re ready to build this flow next.
-          </p>
+        {onboarding && (
+          <pre className={styles.meta}>
+            {JSON.stringify(onboarding, null, 2)}
+          </pre>
+        )}
 
-          {onboarding && (
-            <pre className={styles.meta}>
-              {JSON.stringify(onboarding, null, 2)}
-            </pre>
-          )}
-
-          <div className={styles.actions}>
-            <Link to="/dashboard">
-              <Button variant="secondary" leftIcon={<ArrowLeft size={15} />}>
-                Go to Dashboard
-              </Button>
-            </Link>
-          </div>
-        </section>
-      </main>
-    </div>
+        <div className={styles.actions}>
+          <Link to="/dashboard">
+            <Button variant="secondary" leftIcon={<ArrowLeft size={15} />}>
+              Go to Dashboard
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </section>
   )
 }

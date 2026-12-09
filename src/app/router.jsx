@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { AppShell } from '../components/layout/AppShell'
 import { AuthLayout } from '../components/layout/AuthLayout'
 import {
   ProtectedRoute,
@@ -37,8 +38,18 @@ export const router = createBrowserRouter([
   {
     element: <ProtectedRoute />,
     children: [
-      { path: '/dashboard', element: <DashboardStubPage /> },
-      { path: '/onboarding/kyc', element: <KycStubPage /> },
+      {
+        element: <AppShell />,
+        children: [
+          { path: '/dashboard', element: <DashboardStubPage /> },
+          { path: '/onboarding/kyc', element: <KycStubPage /> },
+          { path: '/transactions', element: <DashboardStubPage /> },
+          { path: '/wallets', element: <DashboardStubPage /> },
+          { path: '/split-rules', element: <DashboardStubPage /> },
+          { path: '/notifications', element: <DashboardStubPage /> },
+          { path: '/settings', element: <DashboardStubPage /> },
+        ],
+      },
     ],
   },
   {
