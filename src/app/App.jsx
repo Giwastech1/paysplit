@@ -1,9 +1,13 @@
+import { AppProviders } from './providers'
+
 function App() {
-    return (
-        <div>
-            <h1>Welcome to world of react!</h1>
-        </div>
-    )
+  return (
+    <AppProviders>
+      <main>
+        <h1>PaySplit</h1>
+      </main>
+    </AppProviders>
+  )
 }
 
-export default App;
+export default App
