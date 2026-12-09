@@ -16,6 +16,7 @@ export function AuthLayout() {
         <div className={styles.headerInner}>
           <Link to="/" className={styles.brandLink} aria-label="PaySplit Home">
             <BrandMark variant="navbar" showWordmark />
+            
           </Link>
 
           <nav className={styles.nav} aria-label="Primary">

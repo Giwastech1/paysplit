@@ -4,30 +4,38 @@
   gap: 10px;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-full);
-  color: var(--color-text-inverse);
+.icon {
   flex-shrink: 0;
 }
 
-.badgeModal {
+.iconModal {
   width: 44px;
   height: 44px;
-  background-color: var(--color-black);
 }
 
-.badgeNavbar {
+.iconModal circle {
+  fill: var(--color-black);
+  stroke: none;
+}
+
+.iconModal path {
+  stroke: var(--color-surface);
+  stroke-width: 2.6;
+}
+
+.iconNavbar {
   width: 28px;
   height: 28px;
-  background-color: var(--color-primary);
 }
 
-.icon {
-  width: 60%;
-  height: 60%;
+.iconNavbar circle {
+  fill: var(--color-primary);
+  stroke: none;
+}
+
+.iconNavbar path {
+  stroke: var(--color-surface);
+  stroke-width: 2.6;
 }
 
 .wordmark {
