@@ -1,9 +1,17 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AuthLayout } from '../components/layout/AuthLayout'
-import { AuthPlaceholderPage } from '../features/auth/pages/AuthPlaceholderPage'
+import {
+  ProtectedRoute,
+  PublicOnlyRoute,
+} from '../components/shared/RouteGuards'
+import { ForgotPasswordPage } from '../features/auth/pages/ForgotPasswordPage'
 import { LoginPage } from '../features/auth/pages/LoginPage'
+import { SetPasswordPage } from '../features/auth/pages/SetPasswordPage'
 import { SignupPage } from '../features/auth/pages/SignupPage'
 import { VerifyEmailPage } from '../features/auth/pages/VerifyEmailPage'
+import { WelcomePage } from '../features/auth/pages/WelcomePage'
+import { DashboardStubPage } from '../features/dashboard/pages/DashboardStubPage'
+import { KycStubPage } from '../features/onboarding/pages/KycStubPage'
 
 export const router = createBrowserRouter([
   {
@@ -11,44 +19,26 @@ export const router = createBrowserRouter([
     element: <AuthLayout />,
     children: [
       {
-        path: 'login',
-        element: <LoginPage />,
+        element: <PublicOnlyRoute />,
+        children: [
+          { path: 'login', element: <LoginPage /> },
+          { path: 'signup', element: <SignupPage /> },
+          { path: 'verify-email', element: <VerifyEmailPage /> },
+          { path: 'set-password', element: <SetPasswordPage /> },
+          { path: 'forgot-password', element: <ForgotPasswordPage /> },
+        ],
       },
       {
-        path: 'signup',
-        element: <SignupPage />,
+        element: <ProtectedRoute />,
+        children: [{ path: 'welcome', element: <WelcomePage /> }],
       },
-      {
-        path: 'verify-email',
-        element: <VerifyEmailPage />,
-      },
-      {
-        path: 'set-password',
-        element: (
-          <AuthPlaceholderPage
-            title="Create your password"
-            subtitle="Step 2C will wire password creation after email verification."
-          />
-        ),
-      },
-      {
-        path: 'forgot-password',
-        element: (
-          <AuthPlaceholderPage
-            title="Reset your password"
-            subtitle="Step 2C will wire forgot & reset password here."
-          />
-        ),
-      },
-      {
-        path: 'welcome',
-        element: (
-          <AuthPlaceholderPage
-            title="Welcome to PaySplit"
-            subtitle="Step 2C will wire the KYC / Dashboard handoff modal here."
-          />
-        ),
-      },
+    ],
+  },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      { path: '/dashboard', element: <DashboardStubPage /> },
+      { path: '/onboarding/kyc', element: <KycStubPage /> },
     ],
   },
   {
