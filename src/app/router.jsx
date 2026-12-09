@@ -1,6 +1,9 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AuthLayout } from '../components/layout/AuthLayout'
 import { AuthPlaceholderPage } from '../features/auth/pages/AuthPlaceholderPage'
+import { LoginPage } from '../features/auth/pages/LoginPage'
+import { SignupPage } from '../features/auth/pages/SignupPage'
+import { VerifyEmailPage } from '../features/auth/pages/VerifyEmailPage'
 
 export const router = createBrowserRouter([
   {
@@ -9,37 +12,22 @@ export const router = createBrowserRouter([
     children: [
       {
         path: 'login',
-        element: (
-          <AuthPlaceholderPage
-            title="Welcome back!"
-            subtitle="Stage 2 will wire the real Login form here."
-          />
-        ),
+        element: <LoginPage />,
       },
       {
         path: 'signup',
-        element: (
-          <AuthPlaceholderPage
-            title="Create an account"
-            subtitle="Stage 2 will wire the real Sign Up form here."
-          />
-        ),
+        element: <SignupPage />,
       },
       {
         path: 'verify-email',
-        element: (
-          <AuthPlaceholderPage
-            title="Please check your email"
-            subtitle="Stage 2 will wire the 6-digit email verification form here."
-          />
-        ),
+        element: <VerifyEmailPage />,
       },
       {
         path: 'set-password',
         element: (
           <AuthPlaceholderPage
             title="Create your password"
-            subtitle="Stage 2 will wire password creation after email verification."
+            subtitle="Step 2C will wire password creation after email verification."
           />
         ),
       },
@@ -48,7 +36,7 @@ export const router = createBrowserRouter([
         element: (
           <AuthPlaceholderPage
             title="Reset your password"
-            subtitle="Stage 2 will wire forgot & reset password here."
+            subtitle="Step 2C will wire forgot & reset password here."
           />
         ),
       },
@@ -57,7 +45,7 @@ export const router = createBrowserRouter([
         element: (
           <AuthPlaceholderPage
             title="Welcome to PaySplit"
-            subtitle="Stage 2 will wire the KYC / Dashboard handoff modal here."
+            subtitle="Step 2C will wire the KYC / Dashboard handoff modal here."
           />
         ),
       },
