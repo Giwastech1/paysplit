@@ -148,6 +148,12 @@ ol {
 a {
   color: inherit;
   text-decoration: none;
+  text-transform: none;
+}
+
+nav a {
+  text-decoration: none;
+  text-transform: none;
 }
 
 button,

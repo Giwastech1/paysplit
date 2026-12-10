@@ -43,7 +43,7 @@
 }
 
 .breadcrumbLink:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .grid {
@@ -95,7 +95,7 @@
 }
 
 .skipAction:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .restrictionNotice {

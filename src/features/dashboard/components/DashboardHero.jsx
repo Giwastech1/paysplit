@@ -55,6 +55,11 @@ export function DashboardHero({
               latestNotification?.title ||
               'Welcome to PaySplit! Complete your onboarding and configure your salary partitions.'}
           </p>
+          <div className={styles.notificationDots} aria-hidden="true">
+            <span className={styles.notificationDotActive} />
+            <span />
+            <span />
+          </div>
         </div>
 
         <div className={styles.bottomRow}>

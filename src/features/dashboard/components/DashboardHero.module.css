@@ -51,16 +51,21 @@
 }
 
 .notificationCard {
-  align-self: center;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
   width: 100%;
   max-width: 310px;
+  min-height: 190px;
   padding: 14px 16px;
   border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .notifTop {
@@ -102,7 +107,30 @@
   overflow: hidden;
 }
 
+.notificationDots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.notificationDots span {
+  width: 7px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: rgba(51, 167, 245, 0.28);
+}
+
+.notificationDots .notificationDotActive {
+  width: 24px;
+  background: var(--color-primary);
+}
+
 .bottomRow {
+  position: absolute;
+  left: 36px;
+  right: 36px;
+  bottom: 20px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -165,7 +193,18 @@
   }
 
   .notificationCard {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
     align-self: stretch;
     max-width: none;
+    min-height: 150px;
+  }
+
+  .bottomRow {
+    position: relative;
+    inset: auto;
+    align-items: flex-start;
   }
 }

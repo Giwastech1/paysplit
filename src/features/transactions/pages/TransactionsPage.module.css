@@ -37,7 +37,7 @@
 }
 
 .breadcrumbLink:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 /* Matches Figma Dashboard panels frame: 1400px, radius 32px, #E4E4E4 border, padding 16/16/20/16 */

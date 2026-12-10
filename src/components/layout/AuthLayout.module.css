@@ -61,6 +61,8 @@
   display: inline-flex;
   align-items: center;
   color: var(--color-text-inverse);
+  text-decoration: none;
+  text-transform: none;
 }
 
 .nav {
@@ -73,6 +75,8 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  text-transform: none;
   transition: color var(--transition-fast);
 }
 
@@ -93,6 +97,8 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  text-transform: none;
   transition: color var(--transition-fast);
 }
 

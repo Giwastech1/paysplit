@@ -32,7 +32,7 @@
 }
 
 .breadcrumbLink:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .panelShell {

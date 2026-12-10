@@ -32,6 +32,8 @@
   display: inline-flex;
   align-items: center;
   color: var(--color-text-primary);
+  text-decoration: none;
+  text-transform: none;
 }
 
 .navLinks {
@@ -50,6 +52,8 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: var(--color-text-muted);
+  text-decoration: none;
+  text-transform: none;
   border-bottom: 2px solid transparent;
   transition: color var(--transition-fast),
     border-color var(--transition-fast);
@@ -280,14 +284,15 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-text-secondary);
+  text-decoration: none;
+  text-transform: none;
 }
 
 .mobileNavLinkActive {
   background-color: var(--color-surface-subtle);
   color: var(--color-text-primary);
   font-weight: var(--weight-semibold);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 
 .content {
