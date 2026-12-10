@@ -1,5 +1,6 @@
-import { ArrowRight, CheckCircle2, Smartphone } from 'lucide-react'
+﻿import { ArrowRight, Smartphone } from 'lucide-react'
 import { Link, Outlet } from 'react-router-dom'
+import dashboardReference from '../../assets/images/macbook-dashboard.png'
 import { BrandMark, Button } from '../ui'
 import styles from './AuthLayout.module.css'
 
@@ -74,55 +75,12 @@ export function AuthLayout() {
             </div>
           </div>
 
-          <div className={styles.showcase} aria-hidden="true">
-            <div className={styles.laptopFrame}>
-              <div className={styles.laptopTopBar}>
-                <span className={styles.laptopBrand}>Paysplit</span>
-                <div className={styles.laptopPills}>
-                  <span className={styles.pillActive}>Dashboard</span>
-                  <span className={styles.pill}>Wallets</span>
-                  <span className={styles.pill}>Split Rules</span>
-                </div>
-              </div>
-
-              <div className={styles.laptopBody}>
-                <div className={styles.previewGreeting}>
-                  <p className={styles.previewTitle}>Salary Partitions</p>
-                  <span className={styles.previewBadge}>
-                    <CheckCircle2 size={12} /> Auto-split active
-                  </span>
-                </div>
-
-                <div className={styles.previewStats}>
-                  <div className={styles.previewCard}>
-                    <span className={styles.previewLabel}>Salary Account</span>
-                    <strong className={`${styles.previewValue} tabular-nums`}>
-                      ₦850,000
-                    </strong>
-                  </div>
-                  <div className={styles.previewCard}>
-                    <span className={styles.previewLabel}>Split Allocated</span>
-                    <strong className={`${styles.previewValue} tabular-nums`}>
-                      ₦512,500
-                    </strong>
-                  </div>
-                  <div className={styles.previewCard}>
-                    <span className={styles.previewLabel}>Wallets Total</span>
-                    <strong className={`${styles.previewValue} tabular-nums`}>
-                      ₦1,610,000
-                    </strong>
-                  </div>
-                </div>
-
-                <div className={styles.previewBarWrap}>
-                  <div className={styles.previewBar}>
-                    <span className={styles.barSegmentPrimary} />
-                    <span className={styles.barSegmentMid} />
-                    <span className={styles.barSegmentLight} />
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className={styles.showcase}>
+            <img
+              className={styles.showcaseImage}
+              src={dashboardReference}
+              alt="PaySplit dashboard showing salary allocation, wallets, and cash flow"
+            />
           </div>
         </div>
       </main>
@@ -132,3 +90,4 @@ export function AuthLayout() {
     </div>
   )
 }
+
