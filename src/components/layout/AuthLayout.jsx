@@ -1,4 +1,4 @@
-﻿import { ArrowRight, Smartphone } from 'lucide-react'
+﻿import { Apple, ArrowRight, Play } from 'lucide-react'
 import { Link, Outlet } from 'react-router-dom'
 import dashboardReference from '../../assets/images/macbook-dashboard.png'
 import { BrandMark, Button } from '../ui'
@@ -59,17 +59,17 @@ export function AuthLayout() {
 
             <div className={styles.storeBadges} aria-label="Mobile apps">
               <div className={styles.storeBadge}>
-                <Smartphone size={18} aria-hidden="true" />
+                <Apple size={18} aria-hidden="true" />
                 <div>
                   <span className={styles.storeEyebrow}>Download on the</span>
                   <span className={styles.storeName}>App Store</span>
                 </div>
               </div>
               <div className={styles.storeBadge}>
-                <Smartphone size={18} aria-hidden="true" />
+                <Play size={18} fill="currentColor" aria-hidden="true" />
                 <div>
                   <span className={styles.storeEyebrow}>Download on the</span>
-                  <span className={styles.storeName}>Google play</span>
+                  <span className={styles.storeName}>Google Play</span>
                 </div>
               </div>
             </div>
@@ -90,4 +90,7 @@ export function AuthLayout() {
     </div>
   )
 }
+
+
+
 

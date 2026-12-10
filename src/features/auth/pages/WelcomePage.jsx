@@ -19,7 +19,7 @@ export function WelcomePage() {
     <Modal
       titleId="welcome-modal-title"
       showCloseButton={false}
-      maxWidth="560px"
+      maxWidth="803px"
     >
       <div className={styles.container}>
         <SuccessBadge />
