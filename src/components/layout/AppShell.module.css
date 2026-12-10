@@ -1,30 +1,26 @@
 .wrapper {
   min-height: 100vh;
-  background-color: var(--color-bg-app);
-  padding: var(--space-4);
-}
-
-.shell {
-  width: 100%;
-  max-width: 1400px;
-  min-height: calc(100vh - 32px);
-  margin: 0 auto;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border-panel);
-  border-radius: 32px;
-  padding: var(--space-4) var(--space-6) var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  background-color: var(--color-bg-app);
+}
+
+.navbarWrap {
+  width: 100%;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .navbar {
+  width: 100%;
+  max-width: 1440px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .navLeft {
@@ -39,18 +35,24 @@
 }
 
 .navLinks {
+  height: 100%;
   display: flex;
-  align-items: center;
-  gap: var(--space-6);
+  align-items: stretch;
+  gap: var(--space-8);
 }
 
 .navLink {
   position: relative;
-  padding: var(--space-2) 2px;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 2px;
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: var(--color-text-muted);
-  transition: color var(--transition-fast);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .navLink:hover {
@@ -60,17 +62,7 @@
 .navLinkActive {
   color: var(--color-text-primary);
   font-weight: var(--weight-semibold);
-}
-
-.navLinkActive::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -13px;
-  height: 2px;
-  background-color: var(--color-text-primary);
-  border-radius: var(--radius-full);
+  border-bottom-color: var(--color-primary);
 }
 
 .navRight {
@@ -156,45 +148,109 @@
 
 .dropdown {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 10px);
   right: 0;
   z-index: var(--z-dropdown);
-  min-width: 190px;
-  padding: 6px;
+  width: 290px;
+  padding: 16px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-modal);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 14px;
 }
 
-.dropdownItem {
+.popoverHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.popoverUser {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  width: 100%;
-  padding: 9px 10px;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  color: var(--color-text-secondary);
-  text-align: left;
-  transition: background-color var(--transition-fast),
-    color var(--transition-fast);
+  gap: 10px;
 }
 
-.dropdownItem:hover {
-  background-color: var(--color-surface-subtle);
+.popoverName {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
   color: var(--color-text-primary);
 }
 
-.dropdownDanger:hover {
-  background-color: var(--color-danger-bg);
-  color: var(--color-danger);
+.popoverTier {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.popoverClose {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.popoverAccount {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.popoverLabel {
+  display: block;
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+.popoverNumRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.popoverNum {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+.copyIconBtn {
+  border: 0;
+  background: transparent;
+  color: var(--color-success);
+  padding: 2px;
+}
+
+.popoverVal {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-primary);
+}
+
+.kycShortcut {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+}
+
+.popoverActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .mobileMenuBtn {
@@ -213,10 +269,9 @@
   display: none;
   flex-direction: column;
   gap: 4px;
-  padding: var(--space-2);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface-subtle);
-  border: 1px solid var(--color-border-subtle);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .mobileNavLink {
@@ -228,9 +283,11 @@
 }
 
 .mobileNavLinkActive {
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-subtle);
   color: var(--color-text-primary);
   font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .content {
@@ -265,13 +322,8 @@
 }
 
 @media (max-width: 820px) {
-  .wrapper {
-    padding: var(--space-2);
-  }
-
-  .shell {
-    border-radius: 20px;
-    padding: var(--space-4);
+  .navbar {
+    padding: 0 var(--space-4);
   }
 
   .navLinks {

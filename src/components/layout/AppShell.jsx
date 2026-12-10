@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
   Bell,
+  Check,
   ChevronDown,
-  LogOut,
+  Copy,
   Menu,
   Search,
-  Settings,
   ShieldCheck,
   X,
 } from 'lucide-react'
@@ -20,7 +20,7 @@ import styles from './AppShell.module.css'
 const NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard' },
   { label: 'Transactions', to: '/transactions' },
-  { label: 'My Wallet', to: '/wallets' },
+  { label: 'Destination', to: '/wallets' },
   { label: 'Split Rules', to: '/split-rules' },
 ]
 
@@ -29,11 +29,12 @@ const NAV_ITEMS = [
  */
 export function AppShell() {
   const navigate = useNavigate()
-  const { user, logout } = useAuth()
+  const { user, onboarding, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [isSigningOut, setIsSigningOut] = useState(false)
+  const [copiedAccount, setCopiedAccount] = useState(false)
   const menuRef = useRef(null)
 
   const { data: notificationData } = useQuery({
@@ -48,7 +49,25 @@ export function AppShell() {
     retry: false,
   })
 
+  const { data: salaryAccount } = useQuery({
+    queryKey: ['salary-account'],
+    queryFn: async () => {
+      const { data } = await apiClient.get('/api/v1/salary-account')
+      return data
+    },
+    staleTime: 60 * 1000,
+    retry: false,
+  })
+
   const unreadCount = Number(notificationData?.unreadCount || 0)
+  const primaryAccount =
+    salaryAccount?.accounts?.[0] ||
+    salaryAccount?.fundingAccounts?.[0] ||
+    salaryAccount
+  const accountNumber = primaryAccount?.accountNumber || ''
+  const bankName = primaryAccount?.bankName || 'PaySplit Salary Account'
+  const fullName = `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || 'PaySplit User'
+  const tierLabel = user?.tier || onboarding?.tier || 'Tier 1'
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -78,7 +97,7 @@ export function AppShell() {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.shell}>
+      <div className={styles.navbarWrap}>
         <header className={styles.navbar}>
           <div className={styles.navLeft}>
             <Link to="/dashboard" className={styles.brandLink} aria-label="PaySplit Dashboard">
@@ -104,6 +123,15 @@ export function AppShell() {
             <button
               type="button"
               className={styles.iconButton}
+              aria-label="Search transactions"
+              onClick={() => navigate('/transactions')}
+            >
+              <Search size={18} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className={styles.iconButton}
               aria-label="Notifications"
               onClick={() => navigate('/notifications')}
             >
@@ -111,15 +139,6 @@ export function AppShell() {
               {unreadCount > 0 && (
                 <span className={styles.unreadDot} aria-label={`${unreadCount} unread`} />
               )}
-            </button>
-
-            <button
-              type="button"
-              className={styles.iconButton}
-              aria-label="Search transactions"
-              onClick={() => navigate('/transactions')}
-            >
-              <Search size={18} aria-hidden="true" />
             </button>
 
             <div className={styles.userMenuWrap} ref={menuRef}>
@@ -146,37 +165,104 @@ export function AppShell() {
               </button>
 
               {menuOpen && (
-                <div className={styles.dropdown} role="menu">
-                  <Link
-                    to="/onboarding/kyc"
-                    className={styles.dropdownItem}
-                    role="menuitem"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <ShieldCheck size={15} aria-hidden="true" />
-                    <span>Complete KYC</span>
-                  </Link>
-                  <Link
-                    to="/settings"
-                    className={styles.dropdownItem}
-                    role="menuitem"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <Settings size={15} aria-hidden="true" />
-                    <span>Settings</span>
-                  </Link>
-                  <button
-                    type="button"
-                    className={`${styles.dropdownItem} ${styles.dropdownDanger}`}
-                    role="menuitem"
-                    onClick={() => {
-                      setMenuOpen(false)
-                      setSignOutOpen(true)
-                    }}
-                  >
-                    <LogOut size={15} aria-hidden="true" />
-                    <span>Sign out</span>
-                  </button>
+                <div className={styles.dropdown} role="dialog" aria-label="Account summary">
+                  <div className={styles.popoverHeader}>
+                    <div className={styles.popoverUser}>
+                      {user?.profileImageUrl ? (
+                        <img
+                          src={user.profileImageUrl}
+                          alt={fullName}
+                          className={styles.avatarImage}
+                        />
+                      ) : (
+                        <span className={styles.avatarFallback} aria-hidden="true">
+                          {initials}
+                        </span>
+                      )}
+                      <div>
+                        <p className={styles.popoverName}>{fullName}</p>
+                        <p className={styles.popoverTier}>{tierLabel}</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className={styles.popoverClose}
+                      aria-label="Close account menu"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+
+                  {accountNumber ? (
+                    <div className={styles.popoverAccount}>
+                      <div>
+                        <span className={styles.popoverLabel}>Account Number</span>
+                        <div className={styles.popoverNumRow}>
+                          <strong className={`${styles.popoverNum} tabular-nums`}>
+                            {accountNumber}
+                          </strong>
+                          <button
+                            type="button"
+                            className={styles.copyIconBtn}
+                            aria-label="Copy account number"
+                            onClick={async () => {
+                              await navigator.clipboard.writeText(accountNumber)
+                              setCopiedAccount(true)
+                              toast.success('Account number copied!')
+                              window.setTimeout(() => setCopiedAccount(false), 1800)
+                            }}
+                          >
+                            {copiedAccount ? <Check size={15} /> : <Copy size={15} />}
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <span className={styles.popoverLabel}>Account Name</span>
+                        <p className={styles.popoverVal}>
+                          {primaryAccount?.accountName || fullName}
+                        </p>
+                      </div>
+                      <div>
+                        <span className={styles.popoverLabel}>Bank Name</span>
+                        <p className={styles.popoverVal}>{bankName}</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <Link
+                      to="/onboarding/kyc"
+                      className={styles.kycShortcut}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <ShieldCheck size={15} aria-hidden="true" />
+                      <span>Complete KYC to get account number</span>
+                    </Link>
+                  )}
+
+                  <div className={styles.popoverActions}>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      fullWidth
+                      onClick={() => {
+                        setMenuOpen(false)
+                        setSignOutOpen(true)
+                      }}
+                    >
+                      Log Out
+                    </Button>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      fullWidth
+                      onClick={() => {
+                        setMenuOpen(false)
+                        navigate('/settings')
+                      }}
+                    >
+                      View Profile
+                    </Button>
+                  </div>
                 </div>
               )}
             </div>
@@ -209,11 +295,11 @@ export function AppShell() {
             ))}
           </nav>
         )}
-
-        <main className={styles.content}>
-          <Outlet />
-        </main>
       </div>
+
+      <main className={styles.content}>
+        <Outlet />
+      </main>
 
       {signOutOpen && (
         <Modal

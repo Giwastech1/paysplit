@@ -11,8 +11,12 @@ import { SetPasswordPage } from '../features/auth/pages/SetPasswordPage'
 import { SignupPage } from '../features/auth/pages/SignupPage'
 import { VerifyEmailPage } from '../features/auth/pages/VerifyEmailPage'
 import { WelcomePage } from '../features/auth/pages/WelcomePage'
-import { DashboardStubPage } from '../features/dashboard/pages/DashboardStubPage'
-import { KycStubPage } from '../features/onboarding/pages/KycStubPage'
+import { BeneficiaryDetailPage } from '../features/beneficiaries/pages/BeneficiaryDetailPage'
+import { DashboardPage } from '../features/dashboard/pages/DashboardPage'
+import { KycPage } from '../features/onboarding/pages/KycPage'
+import { TransactionsPage } from '../features/transactions/pages/TransactionsPage'
+import { DestinationsPage } from '../features/wallets/pages/DestinationsPage'
+import { WalletDetailPage } from '../features/wallets/pages/WalletDetailPage'
 
 export const router = createBrowserRouter([
   {
@@ -41,13 +45,22 @@ export const router = createBrowserRouter([
       {
         element: <AppShell />,
         children: [
-          { path: '/dashboard', element: <DashboardStubPage /> },
-          { path: '/onboarding/kyc', element: <KycStubPage /> },
-          { path: '/transactions', element: <DashboardStubPage /> },
-          { path: '/wallets', element: <DashboardStubPage /> },
-          { path: '/split-rules', element: <DashboardStubPage /> },
-          { path: '/notifications', element: <DashboardStubPage /> },
-          { path: '/settings', element: <DashboardStubPage /> },
+          { path: '/dashboard', element: <DashboardPage /> },
+          { path: '/onboarding/kyc', element: <KycPage /> },
+          { path: '/transactions', element: <TransactionsPage /> },
+          {
+            path: '/wallets',
+            element: <DestinationsPage defaultTab="wallets" />,
+          },
+          { path: '/wallets/:id', element: <WalletDetailPage /> },
+          {
+            path: '/beneficiaries',
+            element: <DestinationsPage defaultTab="beneficiaries" />,
+          },
+          { path: '/beneficiaries/:id', element: <BeneficiaryDetailPage /> },
+          { path: '/split-rules', element: <DashboardPage /> },
+          { path: '/notifications', element: <DashboardPage /> },
+          { path: '/settings', element: <DashboardPage /> },
         ],
       },
     ],
