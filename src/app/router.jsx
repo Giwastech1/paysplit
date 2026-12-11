@@ -14,6 +14,8 @@ import { WelcomePage } from '../features/auth/pages/WelcomePage'
 import { BeneficiaryDetailPage } from '../features/beneficiaries/pages/BeneficiaryDetailPage'
 import { DashboardPage } from '../features/dashboard/pages/DashboardPage'
 import { KycPage } from '../features/onboarding/pages/KycPage'
+import { ProfileSettingsPage } from '../features/settings/pages/ProfileSettingsPage'
+import { SplitRulesPage } from '../features/splitRules/pages/SplitRulesPage'
 import { TransactionsPage } from '../features/transactions/pages/TransactionsPage'
 import { DestinationsPage } from '../features/wallets/pages/DestinationsPage'
 import { WalletDetailPage } from '../features/wallets/pages/WalletDetailPage'
@@ -58,9 +60,9 @@ export const router = createBrowserRouter([
             element: <DestinationsPage defaultTab="beneficiaries" />,
           },
           { path: '/beneficiaries/:id', element: <BeneficiaryDetailPage /> },
-          { path: '/split-rules', element: <DashboardPage /> },
+          { path: '/split-rules', element: <SplitRulesPage /> },
           { path: '/notifications', element: <DashboardPage /> },
-          { path: '/settings', element: <DashboardPage /> },
+          { path: '/settings', element: <ProfileSettingsPage /> },
         ],
       },
     ],
