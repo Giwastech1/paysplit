@@ -216,7 +216,8 @@
   .notificationCard { min-height: 140px; padding: 12px; }
   .bottomRow { flex-direction: column; align-items: stretch; gap: 14px; }
   .greeting { font-size: clamp(1.25rem, 7vw, 1.6rem); }
-  .actions { width: calc(100% - 8px); margin-right: 8px; }
+  .actions { width: 100%; box-sizing: border-box; padding-right: 20px; }
   .actions > * { flex: 1; }
+  .createWalletButton { min-width: 0; }
   .exportBtn { justify-content: center; }
 }

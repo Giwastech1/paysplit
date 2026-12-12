@@ -96,6 +96,7 @@ export function DashboardHero({
                 variant="primary"
                 size="sm"
                 leftIcon={<Plus size={14} aria-hidden="true" />}
+                className={styles.createWalletButton}
                 onClick={onCreateWallet}
               >
                 Create Wallet
