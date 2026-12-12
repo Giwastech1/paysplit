@@ -388,3 +388,8 @@
   .headerInner { flex-wrap: wrap; }
   .headerActions { width: 100%; justify-content: flex-end; margin-right: 0; }
 }
+
+@media screen and (min-width: 320px) and (max-width: 480px) {
+  .loginLink { gap: 3px; font-size: 10px; display: none;}
+  .getStartedButton { gap: 5px; padding-inline: 8px; font-size: 11px; margin-right: 15px;}
+}
