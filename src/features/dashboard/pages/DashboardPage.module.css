@@ -88,3 +88,19 @@
     border-radius: 20px;
   }
 }
+
+@media (max-width: 600px) {
+  .page { gap: 14px; }
+
+  .metricsSection {
+    padding: 0 10px;
+    gap: 10px;
+  }
+
+  .dashboardPanels {
+    width: calc(100% - 20px);
+    padding: 12px;
+    border-radius: 16px;
+    gap: 12px;
+  }
+}

@@ -189,3 +189,10 @@
     padding: var(--space-5);
   }
 }
+
+@media (max-width: 560px) {
+  .page { width: calc(100% - 20px); margin: 14px auto; padding: 12px; gap: 12px; border-radius: 18px; }
+  .formCard { padding: 16px 12px; border-radius: 16px; }
+  .cardTopBar { gap: 8px; }
+  .navAction,.skipAction { font-size: 10px; }
+}

@@ -115,3 +115,11 @@
     gap: var(--space-3);
   }
 }
+
+@media (max-width: 560px) {
+  .panel { padding: 14px 10px; gap: 12px; border-radius: 14px; }
+  .stepList { align-items: flex-start; gap: 4px; }
+  .stepItem { flex: 1; min-width: 0; gap: 5px; }
+  .stepLabel { max-width: 100%; font-size: 9px; line-height: 1.25; }
+  .note { font-size: 10px; }
+}

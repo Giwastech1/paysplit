@@ -77,6 +77,12 @@
   width: 100%;
 }
 
+@media (max-width: 400px) {
+  .button { white-space: normal; line-height: 1.2; }
+  .sm { padding-inline: 9px; }
+  .md,.lg { padding-inline: 14px; }
+}
+
 .iconSlot {
   display: inline-flex;
   align-items: center;

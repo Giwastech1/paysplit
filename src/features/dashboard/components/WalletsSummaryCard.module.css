@@ -109,3 +109,9 @@
   font-size: 11px;
   color: var(--color-text-muted);
 }
+
+@media (max-width: 420px) {
+  .card { padding: 14px; }
+  .walletRow { padding: 10px 8px; }
+  .walletBalance { font-size: 11px; }
+}

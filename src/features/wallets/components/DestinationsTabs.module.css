@@ -516,4 +516,11 @@
   .searchInput {
     width: 100%;
   }
+
+  .toolbar { align-items: stretch; flex-direction: column; }
+  .controls { width: 100%; flex-direction: column; align-items: stretch; }
+  .tabs { width: 100%; justify-content: center; }
+  .table { min-width: 620px; }
+  .walletCard { padding: 14px; }
+  .modalActions { grid-template-columns: 1fr; }
 }

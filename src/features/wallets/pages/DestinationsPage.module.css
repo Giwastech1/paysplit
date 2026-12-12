@@ -87,6 +87,14 @@
 
 @media (max-width: 720px) {
   .panelShell {
+    padding: 12px;
     border-radius: 20px;
   }
+}
+
+@media (max-width: 420px) {
+  .page { width: calc(100% - 20px); margin-top: 14px; }
+  .panelShell { gap: 12px; }
+  .topBar { align-items: stretch; }
+  .tabs { flex: 1; justify-content: center; }
 }

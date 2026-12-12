@@ -121,6 +121,12 @@
   color: var(--color-danger);
 }
 
+@media (max-width: 480px) {
+  .metaCard { padding: 12px; }
+  .metaRow { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .metaRow dd { max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);

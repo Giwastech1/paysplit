@@ -331,4 +331,9 @@
   .stepCaption {
     display: none;
   }
+
+  .stepper { gap: 3px; }
+  .stepLabel { font-size: 9px; }
+  .form { gap: 12px; }
+  .modalActions { grid-template-columns: 1fr; }
 }

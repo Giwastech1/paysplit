@@ -451,4 +451,9 @@
   .regionGrid {
     grid-template-columns: 1fr;
   }
+
+  .stepWrap { gap: 14px; }
+  .regionCard { padding: 10px; }
+  .segmented { width: 100%; }
+  .segmentBtn { flex: 1; padding: 7px 5px; font-size: 10px; }
 }

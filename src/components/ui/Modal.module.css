@@ -46,3 +46,20 @@
   background-color: var(--color-surface-subtle);
   color: var(--color-text-primary);
 }
+
+@media (max-width: 560px) {
+  .overlay {
+    align-items: flex-start;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .closeButton {
+    top: 12px;
+    right: 12px;
+  }
+}

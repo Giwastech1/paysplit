@@ -41,6 +41,7 @@ export function AuthLayout() {
               <Button
                 variant="primary"
                 size="sm"
+                className={styles.getStartedButton}
                 rightIcon={<ArrowRight size={14} aria-hidden="true" />}
               >
                 Get Started

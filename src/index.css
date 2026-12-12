@@ -116,6 +116,14 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  background-color: #05080d;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -123,7 +131,8 @@ body {
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
   color: var(--color-text-primary);
-  background-color: var(--color-bg-app);
+  background-color: #05080d;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -166,6 +175,13 @@ textarea {
 
 button {
   cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
 }
 
 img,

@@ -108,4 +108,7 @@
   .twoColumn {
     grid-template-columns: 1fr;
   }
+
+  .optionsRow { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .header { gap: 10px; }
 }

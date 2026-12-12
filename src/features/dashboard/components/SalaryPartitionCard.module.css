@@ -124,3 +124,9 @@
   color: var(--color-text-muted);
   flex-shrink: 0;
 }
+
+@media (max-width: 420px) {
+  .card { padding: 14px; }
+  .breakdown { grid-template-columns: 1fr; gap: 4px; }
+  .breakdownItem { padding: 7px 4px; }
+}

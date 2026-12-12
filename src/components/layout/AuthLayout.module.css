@@ -1,6 +1,7 @@
 .page {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   background-color: #05080d;
@@ -52,7 +53,9 @@
 }
 
 .headerInner {
+  width: 100%;
   max-width: 1200px;
+  min-width: 0;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -91,6 +94,12 @@
   display: flex;
   align-items: center;
   gap: var(--space-5);
+  min-width: 0;
+}
+
+.getStartedButton {
+  flex-shrink: 0;
+
 }
 
 .loginLink {
@@ -187,7 +196,8 @@
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 32px 48px rgba(0, 0, 0, 0.38));
-  padding: 50px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
 }
 
 .laptopFrame {
@@ -346,6 +356,12 @@
     padding: var(--space-4);
   }
 
+  .headerInner { gap: 12px; }
+  .headerActions { gap: 8px; margin-right: 8px; flex-shrink: 0; }
+  .getStartedButton { padding-inline: 10px; }
+  .getStartedButton > span:last-child,
+  .loginLink svg { display: none; }
+
   .hero {
     padding: var(--space-6) var(--space-4) var(--space-10);
   }
@@ -353,4 +369,22 @@
   .previewStats {
     grid-template-columns: 1fr;
   }
+
+  .heroInner { gap: var(--space-6); }
+  .showcaseImage { max-height: 42vh; }
+  .storeBadges { gap: 8px; }
+  .storeBadge { padding: 7px 10px; }
+}
+
+@media (max-width: 380px) {
+  .headerInner { gap: 8px; }
+  .headerActions { gap: 7px; }
+  .loginLink { gap: 3px; font-size: 10px; display: none;}
+  .loginLink svg { width: 12px; }
+  .getStartedButton { gap: 5px; padding-inline: 8px; font-size: 11px; margin-right: 15px;}
+}
+
+@media (max-width: 340px) {
+  .headerInner { flex-wrap: wrap; }
+  .headerActions { width: 100%; justify-content: flex-end; margin-right: 0; }
 }
